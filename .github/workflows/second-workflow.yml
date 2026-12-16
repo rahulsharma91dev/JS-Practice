@@ -2,13 +2,13 @@ name: second workflow
 on: push
 jobs:
     hello-job:
-        runs-on: ubantu-latest
+        runs-on: ubuntu-latest
         steps:
             - name: welcome
               run: echo "Welcome to the second workflow of CI/CD"
     
     bye-jobs:
-        runs-on: ubantu-latest
+        runs-on: ubuntu-latest
         steps:
             - name: "Bye"
               run: echo "By Bye jobs your work is done"
