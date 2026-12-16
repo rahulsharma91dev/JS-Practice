@@ -6,13 +6,16 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-           - name: get-repo-code
-             uses: actions/checkout@v4
+            - name: get-repo-code
+              uses: actions/checkout@v4
         
-           - name: Validate HTML file
-             run: test -f index.html
-             
-           - name: Valid Js file
-             run: test -f script.js
+            - name: Validate HTML file
+              run: test -f index.html
+
+            - name: Valid Js file
+              run: test -f script.js
+
+            - name: Valid Js script code
+              run: node --check script.js
              
         
