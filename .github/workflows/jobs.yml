@@ -1,5 +1,9 @@
 name: Validate sequal Job
-on: push
+on:
+    workflow_run:
+        workflows: [validate Files]
+        types: 
+            - completed
 
 jobs:
     Validate_HTML_file:
