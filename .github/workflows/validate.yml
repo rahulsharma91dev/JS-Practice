@@ -1,8 +1,8 @@
 name: validate Files
-on: push
+on: workflow_dispatch
 
 jobs:
-    Validate_HTML_file:
+    Validate_file:
         runs-on: ubuntu-latest
 
         steps:
@@ -12,17 +12,11 @@ jobs:
             - name: Validate HTML file
               run: test -f index.html
 
-         
+            - name: Valid Js file
+              run: test -f script.js
 
-    Validate_Js_File:
-            runs-on: ubuntu-latest
-            steps:
-                - name: get-repo-code
-                  uses: actions/checkout@v4
-                  
-                - name: Valid Js file
-                  run: test -f script.js
-
-                - name: Valid Js script code
-                  run: node --check script.js
+            - name: Valid Js script code
+              run: node --check script.js
+    
+             
         

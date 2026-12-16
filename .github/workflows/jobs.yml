@@ -1,0 +1,39 @@
+name: Validate sequal Job
+on: push
+
+jobs:
+    Validate_HTML_file:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: get-repo-code
+              uses: actions/checkout@v4
+        
+            - name: Validate HTML file
+              run: test -f index.html
+
+
+    Validate_JS_file:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: get-repo-code
+              uses: actions/checkout@v4
+
+            - name: Valid Js file
+              run: test -f script.js    
+    Validate_Code:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: get-repo-code
+              uses: actions/checkout@v4
+
+            - name: Valid Js code
+              run: node --check script.js
+
+            - name: Valid HTML code
+              run: npx htmlhint index.html
+    
+             
+        
